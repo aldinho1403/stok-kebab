@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Barang Masuk - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Barang Masuk</h2>
+
+<div class="card p-4">
+    <h5 class="mb-4">Tambah Barang Masuk</h5>
+
+    <form method="POST" action="{{ url_for('barang_masuk') }}">
+
+        <div class="mb-3">
+            <label class="form-label">Nama Barang</label>
+
+            <select name="id_barang" class="form-select" required>
+                <option value="">Pilih Barang</option>
+
+                {% for barang in daftar_barang %}
+                <option value="{{ barang.id_barang }}">
+                    {{ barang.nama_barang }}
+                    (Stok: {{ '%g'|format(barang.stok|float) }} {{ barang.satuan_barang }})
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Jumlah Masuk</label>
+
+            <input
+                type="number"
+                name="jumlah_pemasukan"
+                class="form-control"
+                step="0.01"
+                min="0.01"
+                placeholder="Masukkan jumlah barang"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Harga Beli per Satuan (Rp)</label>
+
+            <input
+                type="number"
+                name="harga_satuan"
+                class="form-control"
+                min="0"
+                step="0.01"
+                placeholder="Masukkan harga beli"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tanggal Expired</label>
+
+            <input
+                type="date"
+                name="tgl_expired"
+                class="form-control"
+                style="text-transform: uppercase;">
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Simpan
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detail Barang - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Detail Barang</h2>
+
+<!-- Informasi Barang Utama -->
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">Informasi Barang</h5>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nama Barang</label>
+            <p class="fw-bold">{{ barang.nama_barang }}</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Stok Saat Ini</label>
+            <p class="fw-bold">
+                {{ barang.stok }} {{ barang.satuan_barang }}
+            </p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Satuan Barang</label>
+            <p>{{ barang.satuan_barang }}</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Stok Minimum</label>
+            <p>{{ barang.stok_minimum }} {{ barang.satuan_barang }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Riwayat Barang Masuk -->
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">Daftar Barang Masuk</h5>
+
+    {% if daftar_pemasukan %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal Masuk</th>
+                    <th>Jumlah</th>
+                    <th>Harga Satuan</th>
+                    <th>Harga Total</th>
+                    <th>Expired</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in daftar_pemasukan %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        {{ p.tanggal_pemasukan.strftime('%d-%m-%Y') if p.tanggal_pemasukan else '-' }}
+                    </td>
+
+                    <td>
+                        {{ p.jumlah_pemasukan }} {{ barang.satuan_barang }}
+                    </td>
+
+                    <td>
+                        {{ "{:,.0f}".format(p.harga_satuan).replace(",", ".") if p.harga_satuan is not none else '-' }}
+                    </td>
+
+                    <td>
+                        {{ "{:,.0f}".format(p.harga_total).replace(",", ".") if p.harga_total is not none else '-' }}
+                    </td>
+
+                    <td>
+                        {{ p.tgl_expired.strftime('%d-%m-%Y') if p.tgl_expired else '-' }}
+                    </td>
+
+                    <td>
+                        {{ p.keterangan|default('-', true) }}
+                    </td>
+
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a href="{{ url_for('edit_barang', id_pemasukan=p.id_pemasukan) }}"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('hapus_pemasukan', id_pemasukan=p.id_pemasukan) }}"
+                                  onsubmit="return confirm('Yakin ingin menghapus catatan pemasukan ini? Stok akan dikurangi sesuai jumlah pemasukan.')">
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        Belum ada catatan barang masuk untuk barang ini.
+    </div>
+
+    {% endif %}
+</div>
+
+<!-- Tombol Kembali -->
+<a href="{{ url_for('data_barang') }}" class="btn btn-secondary">
+    Kembali ke Data Barang
+</a>
+
+{% endblock %}

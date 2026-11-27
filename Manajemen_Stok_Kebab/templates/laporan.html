@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Laporan - Stok Kebab
+{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Laporan</h2>
+
+<!-- Filter Laporan -->
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">Filter Laporan</h5>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Jenis Laporan</label>
+            <select class="form-select">
+                <option>Harian</option>
+                <option>Bulanan</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Tanggal Awal</label>
+            <input type="date" class="form-control">
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Tanggal Akhir</label>
+            <input type="date" class="form-control">
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-primary">
+        Tampilkan Laporan
+    </button>
+</div>
+
+<!-- Ringkasan Keuangan -->
+<div class="row mb-4">
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3">
+            <h6 class="text-muted">Total Pemasukan</h6>
+            <h3 class="text-success">Rp500.000</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3">
+            <h6 class="text-muted">Total Pengeluaran</h6>
+            <h3 class="text-danger">Rp200.000</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3">
+            <h6 class="text-muted">Selisih</h6>
+            <h3 class="text-primary">Rp300.000</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- Tabel Laporan -->
+<div class="card p-4">
+    <h5 class="mb-3">Rincian Laporan Keuangan</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Total Pemasukan</th>
+                    <th>Total Pengeluaran</th>
+                    <th>Selisih</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>23-11-2026</td>
+                    <td>Rp500.000</td>
+                    <td>Rp200.000</td>
+                    <td>Rp300.000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+

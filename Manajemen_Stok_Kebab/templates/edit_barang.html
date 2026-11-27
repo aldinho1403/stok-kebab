@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Barang Masuk - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Edit Barang Masuk</h2>
+
+<div class="card p-4">
+    <h5 class="mb-4">Edit Catatan Pemasukan</h5>
+
+    <form method="POST"
+          action="{{ url_for('edit_barang', id_pemasukan=pemasukan.id_pemasukan) }}">
+
+        <div class="mb-3">
+            <label class="form-label">Nama Barang</label>
+            <input type="text"
+                   class="form-control"
+                   value="{{ pemasukan.nama_barang }}"
+                   readonly>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tanggal Pemasukan</label>
+            <input type="date"
+                   name="tanggal_pemasukan"
+                   class="form-control"
+                   value="{{ pemasukan.tanggal_pemasukan.strftime('%Y-%m-%d') }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Jumlah Pemasukan</label>
+            <input type="number"
+                   name="jumlah_pemasukan"
+                   class="form-control"
+                   min="1"
+                   step="1"
+                   value="{{ pemasukan.jumlah_pemasukan }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Harga Satuan</label>
+            <input type="number"
+                   name="harga_satuan"
+                   class="form-control"
+                   min="0"
+                   step="0.01"
+                   value="{{ pemasukan.harga_satuan }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tanggal Expired</label>
+            <input type="date"
+                   name="tgl_expired"
+                   class="form-control"
+                   value="{{ pemasukan.tgl_expired.strftime('%Y-%m-%d') if pemasukan.tgl_expired else '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Simpan Perubahan
+        </button>
+
+        <a href="{{ url_for('detail_barang', id_barang=pemasukan.id_barang) }}"
+           class="btn btn-secondary">
+            Batal
+        </a>
+
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Barang Dibuang - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Barang Dibuang</h2>
+
+<div class="card p-4">
+    <h5 class="mb-4">Tambah Barang Dibuang</h5>
+
+    <form method="POST" action="{{ url_for('barang_dibuang') }}">
+
+        <div class="mb-3">
+            <label class="form-label">Nama Barang</label>
+            <select class="form-select" name="id_barang" required>
+                <option value="">Pilih Barang</option>
+
+                {% for barang in daftar_barang %}
+                <option value="{{ barang.id_barang }}">
+                    {{ barang.nama_barang }}
+                    (Stok: {{ '%g'|format(barang.stok|float) }} {{ barang.satuan_barang }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Jumlah Dibuang</label>
+            <input
+                type="number"
+                name="jumlah"
+                class="form-control"
+                placeholder="Masukkan jumlah barang dibuang"
+                min="1"
+                step="1"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tanggal Transaksi</label>
+            <input
+                type="date"
+                name="tanggal_transaksi"
+                class="form-control"
+                value="{{ tanggal_hari_ini }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Alasan Dibuang</label>
+            <textarea
+                name="alasan"
+                class="form-control"
+                rows="3"
+                placeholder="Masukkan alasan barang dibuang"
+                required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Simpan
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

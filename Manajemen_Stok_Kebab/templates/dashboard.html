@@ -1,0 +1,138 @@
+
+{% extends 'base.html' %}
+{% block title %}Dashboard - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<div class="dashboard-page">
+
+    <h2 class="judul-halaman">Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+
+        <!-- Total Jenis Barang -->
+        <div class="col-12 col-md-4">
+            <div class="stat-card p-4 h-100">
+                <div class="stat-icon orange">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <div class="text-muted">Total jenis barang</div>
+                    <div class="stat-number">{{ total_barang }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stok Menipis -->
+        <div class="col-12 col-md-4">
+            <div class="stat-card p-4 h-100">
+                <div class="stat-icon red">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <div class="text-muted">Stok menipis</div>
+                    <div class="stat-number">{{ total_stok_menipis }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barang Hampir Expired -->
+        <div class="col-12 col-md-4">
+            <div class="stat-card p-4 h-100">
+                <div class="stat-icon green">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div>
+                    <div class="text-muted">Barang hampir expired</div>
+                    <div class="stat-number">{{ total_hampir_expired }}</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Daftar Stok Menipis -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0">
+            <i class="bi bi-exclamation-triangle"></i>
+            Daftar Stok Menipis
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Barang</th>
+                        <th>Stok Saat Ini</th>
+                        <th>Stok Minimum</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for barang in daftar_stok_menipis %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ barang.nama_barang }}</td>
+                        <td>{{ '%g'|format(barang.stok|float) }} {{ barang.satuan_barang }}</td>
+                        <td>{{ '%g'|format(barang.stok_minimum|float) }} {{ barang.satuan_barang }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-success">
+                            Semua stok barang masih aman.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Daftar Barang Hampir Expired -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-calendar-x"></i>
+            Daftar Barang Hampir Expired
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Barang</th>
+                        <th>Tanggal Expired</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for barang in daftar_hampir_expired %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ barang.nama_barang }}</td>
+                        <td>{{ barang.tgl_expired.strftime('%d-%m-%Y') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-success">
+                            Tidak ada barang yang hampir expired.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

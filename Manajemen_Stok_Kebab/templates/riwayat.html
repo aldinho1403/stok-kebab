@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Riwayat Transaksi - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Riwayat Transaksi</h2>
+
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">Filter Riwayat</h5>
+
+    <form method="GET" action="{{ url_for('riwayat') }}">
+        <div class="row">
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Nama Barang</label>
+                <select name="id_barang" class="form-select">
+                    <option value="">Semua Barang</option>
+
+                    {% for b in barang %}
+                    <option value="{{ b.id_barang }}"
+                        {% if f_barang|string == b.id_barang|string %}selected{% endif %}>
+                        {{ b.nama_barang }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Jenis Transaksi</label>
+                <select name="jenis" class="form-select">
+                    <option value="">Semua Transaksi</option>
+                    <option value="masuk" {% if f_jenis == 'masuk' %}selected{% endif %}>Barang Masuk</option>
+                    <option value="keluar" {% if f_jenis == 'keluar' %}selected{% endif %}>Barang Keluar</option>
+                    <option value="buang" {% if f_jenis == 'buang' %}selected{% endif %}>Barang Dibuang</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Tanggal Dari</label>
+                <input type="date" name="dari" class="form-control" value="{{ f_dari }}">
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Tanggal Sampai</label>
+                <input type="date" name="sampai" class="form-control" value="{{ f_sampai }}">
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="{{ url_for('riwayat') }}" class="btn btn-secondary">Reset</a>
+    </form>
+</div>
+
+<div class="card p-4">
+    <h5 class="mb-3">Daftar Riwayat</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Nama Barang</th>
+                    <th>Jenis</th>
+                    <th>Jumlah</th>
+                    <th>Satuan</th>
+                    <th>Harga Total</th>
+                    <th>Expired</th>
+                    <th>Catatan / Alasan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in data %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        {{ r.tanggal.strftime('%d-%m-%Y') if r.tanggal else '-' }}
+                    </td>
+
+                    <td>{{ r.nama_barang }}</td>
+
+                    <td>
+                        {% if r.jenis == 'masuk' %}
+                            <span class="badge bg-success">Masuk</span>
+                        {% elif r.jenis == 'keluar' %}
+                            <span class="badge bg-primary">Keluar</span>
+                        {% elif r.jenis == 'buang' %}
+                            <span class="badge bg-danger">Dibuang</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ '%g'|format(r.jumlah|float) }}</td>
+
+                    <td>{{ r.satuan_barang }}</td>
+
+                    <td>
+                         {{ "{:,.0f}".format(r.harga_total).replace(",", ".") if r.harga_total is not none else '-' }}
+                    </td>
+
+                    <td>
+                        {% if r.tgl_expired %}
+                            {{ r.tgl_expired.strftime('%d-%m-%Y') }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>{{ r.catatan or '-' }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center">
+                        Belum ada data transaksi.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

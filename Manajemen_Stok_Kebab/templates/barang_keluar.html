@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Barang Keluar - Stok Kebab{% endblock %}
+
+{% block isi %}
+
+<h2 class="judul-halaman">Barang Keluar</h2>
+
+<div class="card p-4">
+    <h5 class="mb-4">Tambah Barang Keluar</h5>
+
+    <form method="POST" action="{{ url_for('barang_keluar') }}">
+
+        <div class="mb-3">
+            <label class="form-label">Nama Barang</label>
+            <select class="form-select" name="id_barang" required>
+                <option value="">Pilih Barang</option>
+
+                {% for barang in daftar_barang %}
+                <option value="{{ barang.id_barang }}">
+                    {{ barang.nama_barang }}
+                    (Stok: {{ '%g'|format(barang.stok|float) }} {{ barang.satuan_barang }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Jumlah Keluar</label>
+            <input
+                type="number"
+                name="jumlah_keluar"
+                class="form-control"
+                placeholder="Masukkan jumlah barang keluar"
+                min="1"
+                required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Tanggal Transaksi</label>
+            <input
+                type="date"
+                name="tanggal_transaksi"
+                class="form-control"
+                value="{{ tanggal_hari_ini }}"
+                required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Simpan
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}
